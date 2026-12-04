@@ -1,0 +1,1 @@
+precision mediump float;varying vec2 vUv;void main(){float edge=smoothstep(0.0,.12,min(min(vUv.x,1.0-vUv.x),min(vUv.y,1.0-vUv.y)));gl_FragColor=vec4(vec3(.42,.82,.91),.08*edge);}
