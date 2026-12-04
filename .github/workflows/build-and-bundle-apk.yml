@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['src/**','package.json','capacitor.config.json','.github/workflows/build-and-bundle-apk.yml']
+    paths: ['src/**','native-plugins/**','package.json','capacitor.config.json','.github/workflows/build-and-bundle-apk.yml']
 permissions:
   contents: write
 jobs:
@@ -27,7 +27,10 @@ jobs:
       - run: npm install
       - run: npm run build
       - name: Generate Capacitor Android project
-        run: npx cap add android
+        run: |
+          npx cap add android
+          mkdir -p android/app/src/main/java/com/apexridge/app/plugins
+          cp native-plugins/*.kt android/app/src/main/java/com/apexridge/app/plugins/
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
