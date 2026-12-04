@@ -1,0 +1,1 @@
+precision highp float;varying vec3 vNormal;varying vec3 vWorld;uniform vec3 uSun;void main(){float l=max(dot(normalize(vNormal),normalize(uSun)),0.0);float sparkle=pow(max(0.0,sin(vWorld.x*31.0)*sin(vWorld.z*27.0)),22.0);vec3 snow=mix(vec3(.28,.43,.54),vec3(.88,.95,1.0),.45+l*.5);gl_FragColor=vec4(snow+sparkle*.22,1.0);}
