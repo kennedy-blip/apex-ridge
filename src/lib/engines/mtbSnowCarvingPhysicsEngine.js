@@ -1,0 +1,1 @@
+export function carvingTurnRadius(sidecut=8.5,edge=38,slope=24){return Math.max(2,sidecut/Math.max(.08,Math.cos(edge*Math.PI/180))*Math.cos(slope*Math.PI/180))}export function suspensionResponse(x,v,k=18000,c=1900){return k*x+c*v}
