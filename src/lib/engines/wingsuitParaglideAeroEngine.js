@@ -1,0 +1,1 @@
+export function glideTelemetry({speed=82,altitude=2200,pitch=.08,area=1.8}={}){const density=1.225*Math.exp(-altitude/8500),cl=Math.max(.12,Math.min(1.65,.72+pitch*2.8)),cd=.12+cl*cl*.075,lift=.5*density*speed*speed*area*cl,drag=.5*density*speed*speed*area*cd;return{density,lift,drag,glideRatio:lift/Math.max(drag,1)}}
