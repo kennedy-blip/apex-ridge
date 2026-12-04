@@ -1,0 +1,1 @@
+export function encodeRidgeSeed(data){const bytes=new TextEncoder().encode(JSON.stringify({v:1,...data}));let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return'RIDGE-SEED://v1:'+btoa(s).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')}
